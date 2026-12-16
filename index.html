@@ -1,227 +1,602 @@
-<!doctype html>
-<html lang="en">
+
+<!DOCTYPE html>
+<html lang="pt-BR">
 <head>
-<meta name="google-site-verification" content="9lUovAE1aVvtZHtJTdVoDQkAcz9OpphFxj2hRJplnxk" />
-<!-- Google Analytics: website traffic and lead measurement -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-40YH2N89C6"></script>
-<script src="/assets/analytics.js"></script>
-<script src="/assets/meta-pixel.js?v=20261210-meta" defer></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SITE HACKEADO BY: HAVOC</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Fontes estilo terminal e pixel art -->
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <style>
+        /* Estilos customizados para estética Hacker / Pixel Art */
+        :root {
+            --neon-green: #00ff41;
+            --neon-red: #ff003c;
+            --bg-dark: #070908;
+        }
 
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0a0a0a">
-  <title>Above All Pest Control | Northern NJ Exterminator</title>
-  <meta name="description" content="Family-owned pest control and extermination in Northern NJ since 1994. Monthly prevention with no contract, one-time treatments, and commercial service. Call 973-728-4455.">
-  <link rel="canonical" href="https://aboveallpcnj.com/">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="Above All Pest Control | ABOVE ALL, PEACE RESTORED.">
-  <meta property="og:description" content="Your local family in pest control since 1994. Monthly prevention. No contract. Serving Northern New Jersey.">
-  <meta property="og:url" content="https://aboveallpcnj.com/">
-  <meta property="og:site_name" content="Above All Pest Control">
-  <meta property="og:image" content="https://aboveallpcnj.com/assets/above-all-social.png">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Above All Pest Control. Above All, Peace Restored. 973-728-4455.">
-  <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="/assets/above-all-shield.svg" type="image/svg+xml">
-  <link rel="icon" href="/favicon.png" type="image/png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800&family=Bebas+Neue&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/site.css?v=20261026-balanced-logo">
-  <script src="/assets/site.js?v=20261210-meta" type="module"></script>
-  <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"LocalBusiness","@id":"https://aboveallpcnj.com/#business","name":"Above All Pest Control","url":"https://aboveallpcnj.com/","telephone":"+1-973-728-4455","foundingDate":"1994","description":"Family-owned residential and commercial pest control serving Northern New Jersey.","areaServed":["West Milford, NJ","Hewitt, NJ","Vernon, NJ","Ringwood, NJ","Kinnelon, NJ","Butler, NJ","Jefferson, NJ","Oak Ridge, NJ","Mahwah, NJ","Pompton Lakes, NJ","Wayne, NJ","Riverdale, NJ"],"sameAs":["https://www.facebook.com/people/Above-All-Pest-Control/61560596953416/"]}
-  </script>
+        body {
+            background-color: var(--bg-dark);
+            color: var(--neon-green);
+            font-family: 'Share Tech Mono', monospace;
+            overflow: hidden;
+            margin: 0;
+            padding: 0;
+            user-select: none;
+        }
+
+        /* Efeito de linhas de monitor CRT antigo */
+        .scanlines {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: linear-gradient(
+                rgba(18, 16, 16, 0) 50%, 
+                rgba(0, 0, 0, 0.35) 50%
+            ), linear-gradient(
+                90deg,
+                rgba(255, 0, 0, 0.04),
+                rgba(0, 255, 0, 0.02),
+                rgba(0, 0, 255, 0.04)
+            );
+            background-size: 100% 4px, 6px 100%;
+            pointer-events: none;
+            z-index: 50;
+        }
+
+        /* Vinheta escura nas bordas */
+        .vignette {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            box-shadow: 0 0 150px rgba(0,0,0,0.9) inset;
+            pointer-events: none;
+            z-index: 45;
+        }
+
+        /* Estilização do Texto Glitch */
+        .glitch-wrapper {
+            position: relative;
+            z-index: 20;
+            text-align: center;
+        }
+
+        .glitch {
+            font-family: 'Press Start 2P', monospace;
+            position: relative;
+            color: #ffffff;
+            letter-spacing: 2px;
+            text-shadow: 
+                0 0 8px rgba(0, 255, 65, 0.8),
+                0 0 20px rgba(255, 0, 60, 0.6);
+            animation: glitch-skew 3s infinite linear alternate-reverse;
+        }
+
+        .glitch::before,
+        .glitch::after {
+            content: attr(data-text);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: transparent;
+        }
+
+        .glitch::before {
+            left: 3px;
+            text-shadow: -3px 0 var(--neon-red);
+            clip: rect(44px, 9999px, 56px, 0);
+            animation: glitch-anim 2.5s infinite linear alternate-reverse;
+        }
+
+        .glitch::after {
+            left: -3px;
+            text-shadow: -3px 0 var(--neon-green), 3px 3px var(--neon-red);
+            clip: rect(12px, 9999px, 85px, 0);
+            animation: glitch-anim2 2s infinite linear alternate-reverse;
+        }
+
+        @keyframes glitch-anim {
+            0% { clip: rect(15px, 9999px, 32px, 0); transform: skew(0.5deg); }
+            10% { clip: rect(65px, 9999px, 80px, 0); transform: skew(-0.8deg); }
+            20% { clip: rect(5px, 9999px, 18px, 0); transform: skew(0.3deg); }
+            30% { clip: rect(42px, 9999px, 58px, 0); transform: skew(0deg); }
+            40% { clip: rect(80px, 9999px, 95px, 0); transform: skew(0.9deg); }
+            50% { clip: rect(25px, 9999px, 40px, 0); transform: skew(-0.4deg); }
+            60% { clip: rect(50px, 9999px, 68px, 0); transform: skew(0.2deg); }
+            70% { clip: rect(10px, 9999px, 28px, 0); transform: skew(-0.7deg); }
+            80% { clip: rect(72px, 9999px, 88px, 0); transform: skew(0.5deg); }
+            90% { clip: rect(33px, 9999px, 49px, 0); transform: skew(-0.2deg); }
+            100% { clip: rect(60px, 9999px, 75px, 0); transform: skew(0.4deg); }
+        }
+
+        @keyframes glitch-anim2 {
+            0% { clip: rect(65px, 9999px, 90px, 0); transform: skew(-0.6deg); }
+            15% { clip: rect(10px, 9999px, 25px, 0); transform: skew(0.8deg); }
+            30% { clip: rect(48px, 9999px, 62px, 0); transform: skew(-0.3deg); }
+            45% { clip: rect(20px, 9999px, 35px, 0); transform: skew(0.5deg); }
+            60% { clip: rect(75px, 9999px, 92px, 0); transform: skew(-0.9deg); }
+            75% { clip: rect(30px, 9999px, 44px, 0); transform: skew(0.2deg); }
+            90% { clip: rect(55px, 9999px, 70px, 0); transform: skew(-0.5deg); }
+            100% { clip: rect(5px, 9999px, 19px, 0); transform: skew(0.7deg); }
+        }
+
+        @keyframes glitch-skew {
+            0% { transform: skew(0deg); }
+            20% { transform: skew(0deg); }
+            21% { transform: skew(3deg); }
+            22% { transform: skew(-3deg); }
+            23% { transform: skew(0deg); }
+            85% { transform: skew(0deg); }
+            86% { transform: skew(-4deg); }
+            87% { transform: skew(2deg); }
+            88% { transform: skew(0deg); }
+            100% { transform: skew(0deg); }
+        }
+
+        /* Estilo do Canvas Central */
+        #gameCanvas {
+            image-rendering: pixelated;
+            image-rendering: crisp-edges;
+            box-shadow: 0 0 30px rgba(0, 255, 65, 0.15), 0 0 60px rgba(255, 0, 60, 0.1);
+            border: 2px solid rgba(0, 255, 65, 0.3);
+            background: rgba(10, 15, 12, 0.85);
+        }
+
+        /* Efeito de pulso nos badges */
+        .pulse-red {
+            animation: pulseRed 1.5s infinite;
+        }
+        @keyframes pulseRed {
+            0%, 100% { box-shadow: 0 0 5px #ff003c; }
+            50% { box-shadow: 0 0 18px #ff003c; }
+        }
+    </style>
 </head>
-<body>
-  <a class="skip-link" href="#main">Skip to content</a>
-  <header class="site-header">
-    <div class="container header-inner">
-      <a class="brand" href="/" aria-label="Above All Pest Control home">
-        <img src="/assets/above-all-logo-tagline.svg" width="1280" height="400" alt="Above All Pest Control. Above All, Peace Restored.">
-      </a>
-      <nav aria-label="Main navigation" id="main-nav" class="main-nav">
-        <a href="#prevention">Monthly plan</a>
-        <a href="#services">Services</a>
-        <a href="#why">Our story</a>
-        <a href="#reviews">Reviews</a>
-        <a href="#area">Service area</a>
-        <a class="nav-contact" href="#callback">Request a callback</a>
-      </nav>
-      <a class="button button-green header-callback" href="#callback">Request a callback</a>
-      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" hidden><span class="menu-lines" aria-hidden="true"></span><span class="sr-only">Open menu</span></button>
-    </div>
-  </header>
-  <main id="main">
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="container hero-layout">
-        <div class="hero-copy">
-          <p class="eyebrow">Family owned. Northern NJ. Since 1994.</p>
-          <h1 id="hero-title">Your pest problem<br><span>ends now.</span><br>Guaranteed.</h1>
-          <p class="hero-description">Pest control and extermination for your home or business. One-time treatments and monthly prevention from a local family that stands behind its work.</p>
-          <div class="button-row">
-            <a class="button button-green" href="#callback">Request a free callback</a>
-            <a class="button button-outline" href="tel:9737284455">Call 973-728-4455</a>
-          </div>
-          <a class="hero-plan-link" href="#prevention">Monthly pest prevention. <strong>No contract.</strong> <span aria-hidden="true">↗</span></a>
-        </div>
-      </div>
-        <figure class="hero-photo">
-          <picture>
-            <source type="image/webp" srcset="/assets/above-all-trucks-640.webp 640w, /assets/above-all-trucks-960.webp 960w, /assets/above-all-trucks-1440.webp 1440w" sizes="(max-width: 800px) 100vw, 72vw">
-            <img src="/assets/above-all-trucks-1440.jpg" width="1440" height="810" alt="Two Above All Pest Control service trucks ready to serve Northern New Jersey homes" fetchpriority="high" decoding="async">
-          </picture>
-        </figure>
-      <div class="container trust-strip" aria-label="Why homeowners choose Above All">
-        <span>30+ years in business</span><span>Licensed &amp; insured</span><span>Residential &amp; commercial</span><span>No contract</span>
-      </div>
-    </section>
+<body class="min-h-screen flex flex-col justify-between items-center p-4 sm:p-6 relative">
 
-    <section class="section contact-section" id="contact" aria-labelledby="contact-title">
-      <div class="container contact-layout">
-        <div class="contact-copy">
-          <p class="eyebrow">Talk to your local team</p>
-          <h2 id="contact-title">Request a<br><span>free callback.</span></h2>
-          <p class="section-intro">Leave your name and number. We’ll call to discuss the problem and recommend the next step. Most callbacks are within the next business day.</p>
-          <p class="callback-reassurance">Free consultation. No obligation.</p>
-          <a class="contact-number" href="tel:9737284455">973-728-4455</a>
-          <p class="small-text">Prefer to talk now? Give us a call.</p>
-        </div>
-        <div class="form-panel" id="callback">
-          <form action="https://formspree.io/f/xgopwvey" method="POST" id="contactForm" aria-labelledby="contact-title" aria-describedby="form-notice">
-            <p class="form-intro">Tell us what’s happening. Only your first name and phone number are required.</p>
-            <div class="form-grid">
-              <div class="field"><label for="first-name">First name</label><input id="first-name" type="text" name="firstName" autocomplete="given-name" maxlength="100" required></div>
-              <div class="field"><label for="phone">Phone number</label><input id="phone" type="tel" name="phone" autocomplete="tel" inputmode="tel" maxlength="40" required></div>
+    <!-- Canvas de fundo com efeito Matrix / Chuva de Código -->
+    <canvas id="matrixCanvas" class="fixed top-0 left-0 w-full h-full z-0 opacity-30 pointer-events-none"></canvas>
+
+    <!-- Sobreposições de Monitor CRT -->
+    <div class="scanlines"></div>
+    <div class="vignette"></div>
+
+    <!-- CABEÇALHO EM DESTAQUE -->
+    <header class="w-full max-w-4xl flex flex-col items-center mt-2 sm:mt-4 z-20">
+        <!-- Barra superior estilo terminal -->
+        <div class="w-full flex items-center justify-between bg-black/80 border border-green-500/40 rounded-t-lg px-3 py-1.5 text-xs sm:text-sm text-green-400">
+            <div class="flex items-center space-x-2">
+                <span class="w-3 h-3 rounded-full bg-red-500 inline-block pulse-red"></span>
+                <span class="w-3 h-3 rounded-full bg-yellow-500 inline-block opacity-75"></span>
+                <span class="w-3 h-3 rounded-full bg-green-500 inline-block opacity-75"></span>
+                <span class="ml-2 text-gray-400">root@havoc-server:~# ./inject_payload.sh</span>
             </div>
-            <div class="form-grid">
-              <div class="field"><label for="town">Town <span>(optional)</span></label><input id="town" type="text" name="town" autocomplete="address-level2" maxlength="100"></div>
-              <div class="field"><label for="last-name">Last name <span>(optional)</span></label><input id="last-name" type="text" name="lastName" autocomplete="family-name" maxlength="100"></div>
+            <span class="text-red-500 font-bold tracking-widest animate-pulse">[BREACH DETECTED]</span>
+        </div>
+
+        <!-- Caixa Principal do Título Glitch -->
+        <div class="w-full bg-black/90 border-x border-b border-green-500/40 rounded-b-lg p-4 sm:p-6 shadow-2xl flex flex-col items-center">
+            <div class="glitch-wrapper">
+                <h1 class="glitch text-lg sm:text-2xl md:text-4xl font-bold leading-relaxed" data-text="SITE HACKEADO BY: HAVOC">
+                    SITE HACKEADO BY: HAVOC
+                </h1>
             </div>
-            <div class="field"><label for="message">What can we help with? <span>(optional)</span></label><textarea id="message" name="message" rows="4" maxlength="3000" placeholder="Tell us what you’re seeing, where it’s happening, or what you’d like help with…"></textarea></div>
-            <div class="field"><label for="lead-source">How did you hear about us? <span>(optional)</span></label><select id="lead-source" name="leadSource"><option value="">Choose one</option><option>Google</option><option>Friend or neighbor</option><option>Facebook</option><option>Instagram</option><option>Saw a truck</option><option>Existing customer</option><option>Other</option></select></div>
-            <input type="hidden" name="_subject" value="Website callback request — Above All Pest Control">
-            <input type="hidden" name="interest" id="form-interest" value="General enquiry">
-            <div class="honeypot" aria-hidden="true"><label for="company-site">Leave this field blank</label><input id="company-site" name="_gotcha" type="text" tabindex="-1" autocomplete="off"></div>
-            <button class="button button-green form-submit" type="submit">Request a free callback</button>
-            <p id="form-status" class="form-status" role="status" aria-live="polite" aria-atomic="true"></p>
-            <p id="form-notice" class="form-notice">By submitting, you’re asking Above All Pest Control to contact you about your request. <a href="/privacy.html">Privacy</a></p>
-          </form>
-          <div id="formSuccess" class="form-success" tabindex="-1" hidden>
-            <span class="success-mark" aria-hidden="true">✓</span><h3>Request received.</h3><p>Thanks for reaching out to Above All. Most callbacks are within the next business day.</p><p>Need to speak with us? <a href="tel:9737284455">Call 973-728-4455.</a></p>
-          </div>
+            <p class="mt-3 text-xs sm:text-sm md:text-base text-red-400 tracking-widest uppercase text-center">
+                &gt; SISTEMA COMPROMETIDO // ACESSO TOTAL CONCEDIDO &lt;
+            </p>
         </div>
-      </div>
-    </section>
+    </header>
 
-    <section class="section prevention dark-section" id="prevention" aria-labelledby="prevention-title">
-      <div class="container prevention-layout">
-        <div>
-          <p class="eyebrow">The Above All monthly pest prevention plan</p>
-          <h2 id="prevention-title">Stay ahead<br>of the problem.</h2>
-          <p class="section-intro">You shouldn’t have to wait for pests to take over before you call. Regular visits help keep common household pests in check, with a local team that gets to know your home.</p>
-          <ul class="check-list">
-            <li>Scheduled monthly visits</li>
-            <li>Treatment tailored to your home and pest concerns</li>
-            <li>If a covered problem persists, we return at no extra charge</li>
-          </ul>
-          <p class="one-time-note">Just need a one-time treatment? We do that, too.</p>
-        </div>
-        <div class="plan-card">
-          <p class="plan-label">Residential pest prevention</p>
-          <p class="plan-headline">Your home.<br>Your prevention plan.</p>
-          <p class="plan-subline">Monthly service. A local team that knows your property.</p>
-          <div class="no-contract">No contract.</div>
-          <p class="plan-details">Tell us about your home and we’ll recommend a treatment plan, explain what’s covered, and provide a personalized quote.</p>
-          <a class="button button-green" href="#callback" data-interest="Monthly pest prevention">Get my prevention quote</a>
-        </div>
-      </div>
-    </section>
+    <!-- ÁREA CENTRAL: BONECO CORRENDO SOBRE BLOCO QUADRADO DE GRAMA -->
+    <main class="flex-1 flex flex-col items-center justify-center w-full max-w-2xl my-4 z-20">
+        <div class="relative w-full flex flex-col items-center">
+            <!-- Container responsivo para o Canvas da Animação -->
+            <div id="canvasContainer" class="w-full max-w-[420px] aspect-square flex items-center justify-center rounded-xl overflow-hidden relative">
+                <canvas id="gameCanvas"></canvas>
+                
+                <!-- Tag discreta no canto do canvas -->
+                <div class="absolute top-3 left-3 bg-black/75 border border-green-500/40 px-2 py-1 rounded text-[10px] sm:text-xs text-green-400">
+                    ENTITY: <span class="text-white font-bold">HAVOC_RUNNER.EXE</span>
+                </div>
+                <div class="absolute bottom-3 right-3 bg-black/75 border border-red-500/40 px-2 py-1 rounded text-[10px] sm:text-xs text-red-400">
+                    STATUS: <span class="animate-pulse">RUNNING...</span>
+                </div>
+            </div>
 
-    <section class="section services-section" id="services" aria-labelledby="services-title">
-      <div class="container">
-        <div class="section-heading"><div><p class="eyebrow">Residential &amp; commercial services</p><h2 id="services-title">Pest control<br><span>for Northern NJ.</span></h2></div><p class="section-intro">From ants in the kitchen to a wasp nest by the door, we assess the problem and explain the treatment before we get to work.</p></div>
-        <div class="services-grid">
-          <article class="service-card"><span class="pest-icon pest-icon--ant" aria-hidden="true"></span><h3>General pest control</h3><p>One-time treatment or ongoing monthly prevention. Help with ants, roaches, spiders, and common household pests, tailored to your home.</p><a href="#prevention">Explore monthly prevention <span aria-hidden="true">↗</span></a></article>
-          <article class="service-card"><span class="pest-icon pest-icon--termite" aria-hidden="true"></span><h3>Termite control</h3><p>We inspect the extent of the problem and build a treatment plan for your property.</p><a href="#callback" data-interest="Termite control">Ask about termite treatment <span aria-hidden="true">↗</span></a></article>
-          <article class="service-card"><span class="pest-icon pest-icon--mouse" aria-hidden="true"></span><h3>Rodent control</h3><p>Mice or rats? We look for the source, treat the problem, and help you understand how to prevent another visit from unwanted guests.</p><a href="#callback" data-interest="Rodent control">Get help with rodents <span aria-hidden="true">↗</span></a></article>
-          <article class="service-card"><span class="pest-icon pest-icon--wasp" aria-hidden="true"></span><h3>Hornets &amp; wasps</h3><p>Targeted treatment for wasp, hornet, and yellow jacket problems around your home, so you can get back to enjoying your space.</p><a href="#callback" data-interest="Hornets and wasps">Tell us about the nest <span aria-hidden="true">↗</span></a></article>
-          <article class="service-card"><span class="pest-icon pest-icon--tick" aria-hidden="true"></span><h3>Tick &amp; lawn sprays</h3><p>Seasonal lawn sprays targeting ticks, ants, fleas, and other yard pests. Ask which treatment fits your property.</p><a href="#callback" data-interest="Tick and lawn sprays">Ask about tick &amp; lawn sprays <span aria-hidden="true">↗</span></a></article>
-          <article class="service-card"><span class="pest-icon pest-icon--bedbug" aria-hidden="true"></span><h3>Bed bug treatment</h3><p>A stressful situation deserves careful attention. We start with a thorough inspection, then explain a targeted treatment plan.</p><a href="#callback" data-interest="Bed bug treatment">Get help with bed bugs <span aria-hidden="true">↗</span></a></article>
+            <!-- Controles interativos opcionais para velocidade/efeito -->
+            <div class="mt-4 flex flex-wrap justify-center gap-3">
+                <button id="btnSpeed" class="px-4 py-2 bg-black/80 hover:bg-green-950/60 text-green-400 border border-green-500/50 rounded-lg text-xs sm:text-sm transition-all cursor-pointer active:scale-95 shadow-lg">
+                    ⚡ VELOCIDADE: NORMAL
+                </button>
+                <button id="btnTheme" class="px-4 py-2 bg-black/80 hover:bg-red-950/60 text-red-400 border border-red-500/50 rounded-lg text-xs sm:text-sm transition-all cursor-pointer active:scale-95 shadow-lg">
+                    👾 MODO: HAVOC NEON
+                </button>
+            </div>
         </div>
-      </div>
-    </section>
+    </main>
 
-    <section class="section how-section dark-section" id="how" aria-labelledby="how-title">
-      <div class="container"><div class="section-heading"><div><p class="eyebrow">How it works</p><h2 id="how-title">A clear plan.<br>A local team.</h2></div><p class="section-intro">A real conversation, a treatment that fits, and someone to call when you need help.</p></div>
-        <ol class="steps-grid">
-          <li><span class="step-number" aria-hidden="true">01</span><h3>Call or request</h3><p>Call the office or fill out the form. We talk through your issue, figure out what you’re dealing with, and arrange your service.</p></li>
-          <li><span class="step-number" aria-hidden="true">02</span><h3>We show up</h3><p>We knock—because that’s what neighbors do. We assess the situation in person, walk you through the treatment and price, and get to work.</p></li>
-          <li><span class="step-number" aria-hidden="true">03</span><h3>We stand behind it</h3><p>If a covered problem persists, call us back. We return at no extra charge. Your technician explains the coverage for your service.</p></li>
-        </ol>
-      </div>
-    </section>
+    <!-- RODAPÉ ESTILO LOG DE TERMINAL -->
+    <footer class="w-full max-w-4xl bg-black/85 border border-green-500/30 rounded-lg p-3 text-xs sm:text-sm text-green-400 z-20 flex flex-col sm:flex-row justify-between items-center gap-2">
+        <div id="terminalLog" class="truncate w-full sm:w-auto text-center sm:text-left">
+            <span class="text-red-500 font-bold">[HAVOC]</span> Bypassing firewall... 100%
+        </div>
+        <div class="text-green-400 font-bold text-xs shrink-0 tracking-wider">
+            By hass pessou por aqui
+        </div>
+    </footer>
 
-    <section class="section story-section" id="why" aria-labelledby="story-title">
-      <div class="container story-layout">
-        <div class="story-intro"><p class="eyebrow">Our story</p><h2 id="story-title">Built by hand.<br><span>Driven by family.</span></h2>
-          <p class="story-original-intro">Above All was built by a father who outworked everyone — no ads, no website, just results. Thirty years later, his son is taking that same work ethic and building something bigger. When we show up, the problem gets solved. Period.</p>
-          <blockquote class="family-quote"><p>"The big companies learned the trade. <span>We learned to care.</span> That's the difference."</p><cite>Steve &amp; Alex · Above All Pest Control · Est. 1994</cite></blockquote>
-          <a class="button button-outline" href="tel:9737284455">Talk to us today</a>
-        </div>
-        <div class="story-chapters">
-          <article><span class="chapter-mark" aria-hidden="true">1994</span><div><h3>Steve Started It All</h3><p>Steve learned the trade, then went out on his own in 1994. No ads, no website — just hard work, a phone book listing, and a reputation that spread neighbor to neighbor across Northern NJ. The old school way. The right way.</p></div></article>
-          <article><span class="chapter-mark" aria-hidden="true">Today</span><div><h3>Alex Is Taking It Further</h3><p>Alex grew up in the business, went off to explore other paths — and came back. Because this is where he belongs. Now he's taking everything his father built and adding the innovation, the systems, and the drive to keep growing.</p></div></article>
-          <article><span class="chapter-mark" aria-hidden="true">Always</span><div><h3>A Company That Actually Cares</h3><p>We're not a number company. We're a customer company. Every job we take, every door we knock on, every problem we solve — it's personal to us. That's not a slogan. That's how we were raised.</p></div></article>
-        </div>
-      </div>
-    </section>
+    <script>
+        /**
+         * ============================================================================
+         * 1. EFEITO MATRIX (CHUVA DE CÓDIGO NO FUNDO)
+         * ============================================================================
+         */
+        const matrixCanvas = document.getElementById('matrixCanvas');
+        const mCtx = matrixCanvas.getContext('2d');
 
-    <section class="section commercial-section" id="commercial" aria-labelledby="commercial-title">
-      <div class="container commercial-layout">
-        <div><p class="eyebrow">Commercial pest control</p><h2 id="commercial-title">Your business<br>has enough to do.<br><span>We handle the pests.</span></h2><p class="section-intro">Protect your property, your customers, and your reputation. We’ll discuss your facility’s needs and build a service schedule around your business.</p><a class="button button-green" href="#callback" data-interest="Commercial pest control">Request a commercial quote</a></div>
-        <div class="commercial-grid"><article><h3>Restaurants</h3><p>Targeted service for kitchens, dining areas, and the pest pressures that come with food preparation.</p></article><article><h3>Delis &amp; food service</h3><p>Discreet, thorough treatment for the spaces where your team prepares and serves food.</p></article><article><h3>Warehouses</h3><p>Rodent and insect control tailored to your facility, storage areas, and entry points.</p></article><article><h3>Managed properties</h3><p>Service for senior living, multi-unit residential buildings, and other managed properties.</p></article></div>
-      </div>
-    </section>
+        let matrixChars = 'HAVOC010101XYZ#$@%&*<>[]{}';
+        matrixChars = matrixChars.split('');
+        const fontSize = 14;
+        let columns = 0;
+        let drops = [];
 
-    <section class="section reviews-section dark-section" id="reviews" aria-labelledby="reviews-title">
-      <div class="container">
-        <div class="section-heading"><div><p class="eyebrow" id="review-source-label">Selected customer reviews</p><h2 id="reviews-title">Trusted by<br><span>your neighbors.</span></h2></div><div class="review-summary"><p id="google-rating"><span class="review-rating-badge" aria-label="5.0 out of 5 stars">5.0 ⭐️</span> · Google reviews</p><a class="text-link google-all-link" href="https://www.google.com/maps/search/?api=1&amp;query=Above+All+Pest+Control+973-728-4455" target="_blank" rel="noopener noreferrer">Find us on Google <span aria-hidden="true">↗</span></a><p class="small-text" id="review-selection-note">A selection from the reviews featured on our website.</p></div></div>
-        <div id="google-review-widget" class="google-review-widget is-loading" aria-label="Selected Google reviews">
-          <div class="sk-ww-google-reviews" data-embed-id="25711278"></div>
-        </div>
-        <script src="https://widgets.sociablekit.com/google-reviews/widget.js" defer></script>
-        <div class="review-carousel" id="review-carousel" role="region" aria-roledescription="carousel" aria-label="Selected customer reviews">
-          <div class="review-controls" hidden><button type="button" class="review-pause" id="review-pause" aria-label="Pause automatic review rotation">Pause rotation</button><div class="review-arrows"><button class="icon-button" type="button" id="review-prev" aria-label="Previous review">←</button><span id="review-position" class="small-text">1 of 4</span><button class="icon-button" type="button" id="review-next" aria-label="Next review">→</button></div></div>
-          <div class="review-track" id="review-track" aria-live="off">
-            <article class="review-card" data-rating="5"><p class="review-stars" aria-label="5 out of 5 stars">★★★★★</p><blockquote><p>"Best service in the area. Alex and his team was very responsive and quick to fix any issues I've had in my home. I've even recommended them to my neighbors and they've used Above All as well. 5 star service."</p></blockquote><p class="review-author">Tommaso A.</p><p class="review-meta">New Jersey</p></article>
-            <article class="review-card" data-rating="5"><p class="review-stars" aria-label="5 out of 5 stars">★★★★★</p><blockquote><p>"Can't give Steve at Above All enough stars. Whenever I've had a problem — bees, ants, yellow jackets — he's always there to take care of it quickly. Highly recommended."</p></blockquote><p class="review-author">Spencer M.</p><p class="review-meta">New Jersey</p></article>
-            <article class="review-card" data-rating="5"><p class="review-stars" aria-label="5 out of 5 stars">★★★★★</p><blockquote><p>"Very thorough and professional. We have them come monthly to spray for a variety of insects. Chris is our tech — he is always very friendly and answers any questions and concerns we have."</p></blockquote><p class="review-author">Martha O.</p><p class="review-meta">New Jersey</p></article>
-            <article class="review-card" data-rating="5"><p class="review-stars" aria-label="5 out of 5 stars">★★★★★</p><blockquote><p>"Excellent, dependable service. Always ready to come to the house if there's a problem. Would recommend them 100%."</p></blockquote><p class="review-author">Lisa C.</p><p class="review-meta">New Jersey</p></article>
-          </div>
-          <div id="google-attributions" class="small-text" hidden></div>
-        </div>
-      </div>
-    </section>
+        function resizeMatrix() {
+            matrixCanvas.width = window.innerWidth;
+            matrixCanvas.height = window.innerHeight;
+            columns = Math.floor(matrixCanvas.width / fontSize);
+            drops = [];
+            for (let x = 0; x < columns; x++) {
+                drops[x] = Math.random() * -100;
+            }
+        }
 
-    <section class="section area-section" id="area" aria-labelledby="area-title">
-      <div class="container area-layout"><div><p class="eyebrow">Where we work</p><h2 id="area-title">Proudly serving<br><span>Northern NJ.</span></h2><p class="section-intro">We’re local. We live and work in the same communities we serve—and that matters when you need someone you can trust in your home.</p><ul class="county-list"><li>Passaic County</li><li>Sussex County</li><li>Morris County</li><li>Bergen County</li></ul></div>
-        <div class="towns-block"><h3>Towns we serve</h3><p>West Milford · Hewitt · Vernon · Ringwood · Kinnelon · Butler · Jefferson · Oak Ridge · Mahwah · Pompton Lakes · Wayne · Riverdale · Haskell · Wanaque · Bloomingdale · Sussex · Rockaway · Hamburg · Stockholm · Oakland · Franklin Lakes · Waldwick · Fair Lawn · North Haledon · and surrounding areas</p><a class="text-link" href="tel:9737284455">Call to confirm your area <span aria-hidden="true">↗</span></a></div>
-      </div>
-    </section>
-    <section class="closing-cta" aria-labelledby="closing-title">
-      <div class="container closing-layout">
-        <h2 id="closing-title">ABOVE ALL,<br><span>PEACE RESTORED.</span></h2>
-        <div class="closing-action">
-          <p>Let’s talk about your home or business.<br>The consultation is on us.</p>
-          <a class="button button-green" href="#callback">Request a free callback</a>
-          <p class="closing-call">Prefer to call? <a href="tel:9737284455">973-728-4455</a></p>
-        </div>
-      </div>
-    </section>
-  </main>
-  <footer class="site-footer"><div class="container"><div class="footer-top"><a class="brand footer-brand" href="/" aria-label="Above All Pest Control home"><img src="/assets/above-all-logo.svg" width="1280" height="345" alt="Above All Pest Control" loading="lazy"></a><p>Family owned since 1994.<br>Passaic · Sussex · Morris · Bergen</p><div class="footer-links"><a href="tel:9737284455">973-728-4455</a><a href="https://www.facebook.com/people/Above-All-Pest-Control/61560596953416/" target="_blank" rel="noopener noreferrer">Facebook</a><a class="google-all-link" href="https://www.google.com/maps/search/?api=1&amp;query=Above+All+Pest+Control+973-728-4455" target="_blank" rel="noopener noreferrer">Google</a></div></div><div class="footer-bottom"><p>© <span id="copyright-year">2026</span> Above All Pest Control · Licensed &amp; insured</p><div><a href="/request-a-call.html">Request a call</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Website terms</a></div></div></div></footer>
-  <div class="mobile-contact-bar"><a href="#callback">Request a callback</a><a href="tel:9737284455">Call 973-728-4455</a></div>
+        function drawMatrix() {
+            // Fundo semi-transparente para criar rastro
+            mCtx.fillStyle = 'rgba(7, 9, 8, 0.08)';
+            mCtx.fillRect(0, 0, matrixCanvas.width, matrixCanvas.height);
+
+            mCtx.font = fontSize + 'px "Share Tech Mono", monospace';
+
+            for (let i = 0; i < drops.length; i++) {
+                // Alterna aleatoriamente entre verde neon e vermelho hacker
+                mCtx.fillStyle = Math.random() > 0.92 ? '#ff003c' : '#00ff41';
+                const text = matrixChars[Math.floor(Math.random() * matrixChars.length)];
+                mCtx.fillText(text, i * fontSize, drops[i] * fontSize);
+
+                if (drops[i] * fontSize > matrixCanvas.height && Math.random() > 0.975) {
+                    drops[i] = 0;
+                }
+                drops[i]++;
+            }
+        }
+
+        /**
+         * ============================================================================
+         * 2. ANIMAÇÃO DO BONECO PIXEL ART CORRENDO NO BLOCO DE GRAMA QUADRADO
+         * ============================================================================
+         */
+        const canvas = document.getElementById('gameCanvas');
+        const ctx = canvas.getContext('2d');
+        const container = document.getElementById('canvasContainer');
+
+        // Configurações da simulação
+        let speedMultiplier = 1;
+        let neonHackerMode = true;
+        let frameCount = 0;
+        let scrollOffset = 0;
+        let particles = [];
+
+        // Redimensiona o canvas mantendo resolução pixelada nítida
+        function resizeGameCanvas() {
+            const rect = container.getBoundingClientRect();
+            canvas.width = rect.width;
+            canvas.height = rect.height;
+            ctx.imageSmoothingEnabled = false;
+        }
+
+        // Paleta de cores para o bloco estilo Minecraft e o Boneco Hacker
+        const COLORS = {
+            grassTop: '#38b000',
+            grassHighlight: '#70e000',
+            grassShadow: '#008000',
+            dirtBase: '#6f4518',
+            dirtDark: '#583101',
+            dirtLight: '#8b5e34',
+            stoneSpeck: '#5c677d',
+            // Boneco Hacker
+            skin: '#f8edeb',
+            hoodie: '#111111',
+            hoodieTrim: '#00ff41',
+            visor: '#ff003c',
+            pants: '#1b263b',
+            shoes: '#00ff41'
+        };
+
+        /**
+         * Gera partículas de terra/energia saindo dos pés do boneco
+         */
+        function spawnFootstepParticle(x, y) {
+            for (let i = 0; i < 3; i++) {
+                particles.push({
+                    x: x + (Math.random() - 0.5) * 10,
+                    y: y,
+                    vx: -(2 + Math.random() * 3) * speedMultiplier,
+                    vy: -(1 + Math.random() * 2.5),
+                    size: Math.floor(Math.random() * 4) + 3,
+                    color: Math.random() > 0.4 ? (neonHackerMode ? '#00ff41' : '#70e000') : '#8b5e34',
+                    life: 1.0
+                });
+            }
+        }
+
+        function updateAndDrawParticles() {
+            for (let i = particles.length - 1; i >= 0; i--) {
+                let p = particles[i];
+                p.x += p.vx;
+                p.y += p.vy;
+                p.vy += 0.15; // gravidade leve
+                p.life -= 0.035;
+
+                if (p.life <= 0) {
+                    particles.splice(i, 1);
+                    continue;
+                }
+
+                ctx.globalAlpha = p.life;
+                ctx.fillStyle = p.color;
+                ctx.fillRect(Math.floor(p.x), Math.floor(p.y), p.size, p.size);
+                ctx.globalAlpha = 1.0;
+            }
+        }
+
+        /**
+         * Desenha o bloco quadrado de grama estilo Minecraft com textura deslizante
+         */
+        function drawGrassBlock(cx, cy, blockSize) {
+            const x = Math.floor(cx - blockSize / 2);
+            const y = Math.floor(cy);
+            const pixelUnit = Math.floor(blockSize / 16); // Grade 16x16 estilo voxel/pixel
+            const adjustedSize = pixelUnit * 16;
+            const startX = Math.floor(cx - adjustedSize / 2);
+
+            // Sombra projetada abaixo do bloco flutuante
+            ctx.fillStyle = 'rgba(0, 255, 65, 0.12)';
+            ctx.fillRect(startX + pixelUnit, y + adjustedSize + pixelUnit * 2, adjustedSize - pixelUnit * 2, pixelUnit * 1.5);
+
+            // Desenha a grade 16x16 do bloco quadrado
+            for (let row = 0; row < 16; row++) {
+                for (let col = 0; col < 16; col++) {
+                    // Calcula deslocamento horizontal contínuo para simular movimento do chão
+                    const scrolledCol = Math.floor((col + scrollOffset) % 16);
+                    
+                    // Padrão procedural determinístico baseado na posição da textura
+                    const hash = (scrolledCol * 37 + row * 17) % 11;
+
+                    let tileColor = COLORS.dirtBase;
+
+                    // Camada superior de grama (primeiras 3 a 5 linhas dependendo do padrão)
+                    const grassDepth = 3 + (hash % 3 === 0 ? 1 : 0);
+
+                    if (row === 0) {
+                        tileColor = hash % 2 === 0 ? COLORS.grassHighlight : COLORS.grassTop;
+                    } else if (row < grassDepth) {
+                        tileColor = hash % 3 === 0 ? COLORS.grassShadow : COLORS.grassTop;
+                    } else {
+                        // Textura de terra abaixo da grama
+                        if (hash === 1 || hash === 7) tileColor = COLORS.dirtDark;
+                        else if (hash === 3 || hash === 9) tileColor = COLORS.dirtLight;
+                        else if (hash === 5) tileColor = COLORS.stoneSpeck;
+                        else tileColor = COLORS.dirtBase;
+                    }
+
+                    ctx.fillStyle = tileColor;
+                    ctx.fillRect(
+                        startX + col * pixelUnit,
+                        y + row * pixelUnit,
+                        pixelUnit,
+                        pixelUnit
+                    );
+                }
+            }
+
+            // Borda pixelada ao redor do bloco quadrado para destaque
+            ctx.strokeStyle = neonHackerMode ? 'rgba(0, 255, 65, 0.6)' : 'rgba(255, 255, 255, 0.25)';
+            ctx.lineWidth = 2;
+            ctx.strokeRect(startX, y, adjustedSize, adjustedSize);
+
+            return { topY: y, size: adjustedSize, leftX: startX };
+        }
+
+        /**
+         * Desenha o Boneco Hacker (Pixel Art) correndo no topo do bloco
+         */
+        function drawPixelRunner(cx, groundY, scale) {
+            const p = Math.max(3, Math.floor(scale / 22)); // Tamanho de cada "pixel" do boneco
+            
+            // Ciclo de animação de corrida (0 a 2*PI)
+            const cycle = frameCount * 0.22 * speedMultiplier;
+            
+            // Pulo vertical suave sincronizado com as passadas
+            const bounce = Math.abs(Math.sin(cycle)) * (p * 1.8);
+            const baseY = Math.floor(groundY - bounce);
+            const baseX = Math.floor(cx);
+
+            // Detecta momento em que o pé toca o chão para soltar partículas
+            if (Math.sin(cycle) > 0.96 && frameCount % 3 === 0) {
+                spawnFootstepParticle(baseX, groundY);
+            }
+
+            // Ângulos de balanço das pernas e braços
+            const legSwing = Math.sin(cycle);
+            const armSwing = -Math.sin(cycle);
+
+            // Helper para desenhar blocos de pixel relativos ao centro do boneco
+            function drawPx(offsetX, offsetY, w, h, color) {
+                ctx.fillStyle = color;
+                ctx.fillRect(
+                    Math.floor(baseX + offsetX * p),
+                    Math.floor(baseY + offsetY * p),
+                    Math.floor(w * p),
+                    Math.floor(h * p)
+                );
+            }
+
+            // 1. BRAÇO DE TRÁS (Escuro)
+            const backArmX = Math.round(armSwing * 2.5);
+            drawPx(-1 + backArmX, -11, 2, 4, '#080808');
+            drawPx(-1 + backArmX, -7, 2, 1, COLORS.hoodieTrim); // Punho neon
+
+            // 2. PERNA DE TRÁS
+            const backLegX = Math.round(-legSwing * 3.5);
+            const backLegY = legSwing > 0 ? -1 : 0;
+            drawPx(-1 + backLegX, -6 + backLegY, 2, 4, '#0f172a');
+            drawPx(-1 + backLegX, -2 + backLegY, 3, 2, '#008000'); // Tênis trás
+
+            // 3. TRONCO (Moletom Hacker Preto com detalhe Neon)
+            drawPx(-2.5, -12, 5, 6, COLORS.hoodie);
+            // Zíper/Detalhes Neon no peito
+            drawPx(1.5, -11, 1, 5, COLORS.hoodieTrim);
+
+            // 4. CABEÇA COM CAPUZ HACKER E VISOR VERMELHO
+            // Capuz
+            drawPx(-3, -19, 6, 7, COLORS.hoodie);
+            drawPx(-3, -19, 6, 1, COLORS.hoodieTrim); // Contorno topo capuz
+            drawPx(-3, -19, 1, 6, COLORS.hoodieTrim); // Contorno trás capuz
+            // Rosto sombreado dentro do capuz
+            drawPx(-1.5, -17.5, 4, 4.5, '#050505');
+            // Olhos / Visor Cibernético Vermelho Brilhante
+            drawPx(0, -16, 2.5, 1.2, COLORS.visor);
+
+            // 5. PERNA DA FRENTE
+            const frontLegX = Math.round(legSwing * 3.5);
+            const frontLegY = legSwing < 0 ? -1 : 0;
+            drawPx(-1 + frontLegX, -6 + frontLegY, 2, 4, COLORS.pants);
+            drawPx(-1 + frontLegX, -2 + frontLegY, 3, 2, COLORS.shoes); // Tênis Neon
+
+            // 6. BRAÇO DA FRENTE
+            const frontArmX = Math.round(-armSwing * 2.5);
+            drawPx(-1 + frontArmX, -11, 2, 4, '#1a1a1a');
+            drawPx(-1 + frontArmX, -7, 2, 1, COLORS.hoodieTrim);
+        }
+
+        /**
+         * Loop Principal de Renderização
+         */
+        function animate() {
+            frameCount++;
+            
+            // Atualiza o Matrix de fundo a cada 2 frames para velocidade clássica
+            if (frameCount % 2 === 0) {
+                drawMatrix();
+            }
+
+            // Limpa o canvas central
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            // Grade sutil no fundo do canvas
+            ctx.strokeStyle = 'rgba(0, 255, 65, 0.06)';
+            ctx.lineWidth = 1;
+            const gridStep = 24;
+            for (let gx = 0; gx < canvas.width; gx += gridStep) {
+                ctx.beginPath();
+                ctx.moveTo(gx, 0);
+                ctx.lineTo(gx, canvas.height);
+                ctx.stroke();
+            }
+            for (let gy = 0; gy < canvas.height; gy += gridStep) {
+                ctx.beginPath();
+                ctx.moveTo(0, gy);
+                ctx.lineTo(canvas.width, gy);
+                ctx.stroke();
+            }
+
+            // Calcula dimensões responsivas para o bloco quadrado e o boneco
+            const centerX = canvas.width / 2;
+            const blockSize = Math.min(canvas.width * 0.42, canvas.height * 0.42);
+            const blockTopY = canvas.height * 0.52;
+
+            // Avança o deslocamento da grama sob os pés
+            scrollOffset += 0.18 * speedMultiplier;
+
+            // Desenha o bloco quadrado de grama
+            const blockInfo = drawGrassBlock(centerX, blockTopY, blockSize);
+
+            // Desenha o boneco correndo exatamente em cima do bloco
+            drawPixelRunner(centerX, blockInfo.topY, blockInfo.size);
+
+            // Atualiza e desenha partículas dos passos
+            updateAndDrawParticles();
+
+            requestAnimationFrame(animate);
+        }
+
+        /**
+         * ============================================================================
+         * 3. INTERATIVIDADE E LOGS DE TERMINAL DINÂMICOS
+         * ============================================================================
+         */
+        const btnSpeed = document.getElementById('btnSpeed');
+        const btnTheme = document.getElementById('btnTheme');
+        const terminalLog = document.getElementById('terminalLog');
+
+        const speedLevels = [
+            { label: '⚡ VELOCIDADE: NORMAL', val: 1 },
+            { label: '🔥 VELOCIDADE: TURBO', val: 1.8 },
+            { label: '💀 VELOCIDADE: OVERCLOCK', val: 2.6 }
+        ];
+        let currentSpeedIdx = 0;
+
+        btnSpeed.addEventListener('click', () => {
+            currentSpeedIdx = (currentSpeedIdx + 1) % speedLevels.length;
+            speedMultiplier = speedLevels[currentSpeedIdx].val;
+            btnSpeed.textContent = speedLevels[currentSpeedIdx].label;
+        });
+
+        btnTheme.addEventListener('click', () => {
+            neonHackerMode = !neonHackerMode;
+            if (neonHackerMode) {
+                btnTheme.textContent = '👾 MODO: HAVOC NEON';
+                COLORS.hoodieTrim = '#00ff41';
+                COLORS.shoes = '#00ff41';
+            } else {
+                btnTheme.textContent = '🟥 MODO: ALERT RED';
+                COLORS.hoodieTrim = '#ff003c';
+                COLORS.shoes = '#ff003c';
+            }
+        });
+
+        // Mensagens dinâmicas simulando invasão no rodapé
+        const hackerMessages = [
+            'Injecting rootkit into mainframe... [OK]',
+            'Downloading database_users.sql... 99%',
+            'SITE HACKEADO BY: HAVOC - No system is safe.',
+            'Disabling security protocols... [BYPASSED]',
+            'Overriding admin credentials... [SUCCESS]'
+        ];
+        let msgIdx = 0;
+        setInterval(() => {
+            msgIdx = (msgIdx + 1) % hackerMessages.length;
+            terminalLog.innerHTML = `<span class="text-red-500 font-bold">[HAVOC]</span> ${hackerMessages[msgIdx]}`;
+        }, 3200);
+
+        // Inicialização no carregamento da janela
+        window.addEventListener('resize', () => {
+            resizeMatrix();
+            resizeGameCanvas();
+        });
+
+        window.onload = function () {
+            resizeMatrix();
+            resizeGameCanvas();
+            animate();
+        };
+    </script>
 </body>
 </html>
